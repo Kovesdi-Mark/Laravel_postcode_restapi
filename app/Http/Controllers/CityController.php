@@ -214,8 +214,9 @@ class CityController extends Controller
         if ($request->filled('county')){
             $query->where('county_id', '=', $request->county);
         }
+
     
-        $cities = $query->get();
+        $cities = $query->orderBy('name')->get();
 
         return response()->json([
             'cities' => $cities

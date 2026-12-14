@@ -152,7 +152,7 @@ class CountyController extends Controller
             $query->where('name', 'LIKE', '%' .$request->needle.'%');
         }
 
-        $counties = $query->get();
+        $counties = $query->orderBy('name')->get();
 
         return response()->json([
             'counties' => $counties
